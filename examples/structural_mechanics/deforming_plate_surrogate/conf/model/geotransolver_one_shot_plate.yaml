@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: Copyright (c) 2023 - 2026 NVIDIA CORPORATION & AFFILIATES.
+# SPDX-FileCopyrightText: All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# GeoTransolverOneShot + optional physics-informed output transforms for the deforming
+# plate (rollout.GeoTransolverOneShotPlate, experiments/TRAINING_PLAN.md G4 / G5).
+_target_: rollout.GeoTransolverOneShotPlate
+_convert_: all
+
+functional_dim: 3
+out_dim: 250
+geometry_dim: 3
+global_dim: null
+slice_num: 128
+n_layers: 6
+use_te: false
+time_input: false
+include_local_features: true
+activation_checkpointing: false
+checkpointing_ratio: 1.0
+activation_checkpointing_components: [blocks]
+
+num_time_steps: ${training.num_time_steps}
+
+stroke_scale: false          # G4: residual x |stroke| / stroke_ref_cm
+stroke_ref_cm: 5.0
+hard_bc: false               # G5: clamped nodes fixed, actuator on its known trajectory
+obstacle_feature_index: 0    # position of is_obstacle in datapipe.static_features
+handle_feature_index: 1      # position of is_handle in datapipe.static_features
+# fraction of the actuator stroke at each of the 51 frames (identical in every run, std 1e-6;
+# measured from the training data, dataset_generation/actuator_profile.json)
+actuator_profile: [0.0, 0.019499, 0.041783, 0.064067, 0.086351, 0.108635, 0.130919, 0.153203, 0.175487, 0.197772, 0.220056, 0.24234, 0.264624, 0.286908, 0.309192, 0.331476, 0.35376, 0.376045, 0.398329, 0.420613, 0.442897, 0.465181, 0.487465, 0.509749, 0.532033, 0.554318, 0.573816, 0.5961, 0.618384, 0.640669, 0.662953, 0.685237, 0.707521, 0.729805, 0.752089, 0.774373, 0.796657, 0.818942, 0.841226, 0.86351, 0.885794, 0.908078, 0.930362, 0.952646, 0.97493, 0.997214, 0.827298, 0.626741, 0.426184, 0.225627, 0.02507]

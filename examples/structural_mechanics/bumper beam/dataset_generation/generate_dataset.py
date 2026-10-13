@@ -37,7 +37,7 @@ import sys
 from datetime import datetime
 
 # Allow running as a script:  python bumper_beam/generate_dataset.py
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # so `common/` (copied alongside this script) is importable
 from common.summary_utils import save_summaries  # noqa: E402
 
 

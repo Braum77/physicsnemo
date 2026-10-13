@@ -1,0 +1,84 @@
+# SPDX-FileCopyrightText: Copyright (c) 2023 - 2026 NVIDIA CORPORATION & AFFILIATES.
+# SPDX-FileCopyrightText: All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# DeepMind deforming_plate (COMSOL), converted to per-run VTPs by
+# dataset_generation/convert_to_vtp.py. GeoTransolver one-shot: one forward pass
+# predicts all 50 future frames (position + von Mises stress) from the t0 mesh.
+# Usage: python train.py --config-name=deforming_plate_geotransolver
+
+hydra:
+  job:
+    chdir: True
+  run:
+    dir: ./outputs_geotransolver/
+
+experiment_name: "DeformingPlate-GeoTransolver"
+
+defaults:
+  - reader: vtp
+  - datapipe: point_cloud
+  - model: geotransolver_one_shot
+  - training: default
+  - inference: default
+  - _self_
+
+# ┌───────────────────────────────────────────┐
+# │                   Data                    │
+# └───────────────────────────────────────────┘
+
+training:
+  # absolute paths built from the launch directory (hydra chdir's into the run dir)
+  raw_data_dir: ${hydra:runtime.cwd}/data_full/vtk/train
+  raw_data_dir_validation: ${hydra:runtime.cwd}/data_full/vtk/val
+  global_features_filepath: ${hydra:runtime.cwd}/dataset_generation/global_features.json
+  optimizer: muon
+
+  num_time_steps: 51             # 51 of the 400 COMSOL steps (np.linspace(0, 399, 51))
+  num_training_samples: 1000
+  num_validation_samples: 100
+  epochs: 60                     # 1000 runs per epoch -> 60,000 steps
+  validation_freq: 2
+  save_checkpoint_freq: 5
+  # Windows: the dataset uses a lambda that spawn-based DataLoader workers cannot pickle.
+  num_dataloader_workers: 0
+
+inference:
+  raw_data_dir_test: ${hydra:runtime.cwd}/data_full/vtk/test
+
+# ┌───────────────────────────────────────────┐
+# │            Datapipe features              │
+# └───────────────────────────────────────────┘
+
+datapipe:
+  static_features:               # per-node flags from the COMSOL node types
+    - is_obstacle                # actuator nodes (prescribed motion)
+    - is_handle                  # clamped nodes
+  dynamic_targets:
+    - stress_vm                  # von Mises stress, MPa
+  global_features:               # actuator travel vector at its turning point (cm)
+    - actuator_stroke_x_cm
+    - actuator_stroke_y_cm
+    - actuator_stroke_z_cm
+  sample_type: all_time_steps
+
+# ┌───────────────────────────────────────────┐
+# │            Model overrides                │
+# └───────────────────────────────────────────┘
+
+model:
+  functional_dim: 5     # coords (3) + is_obstacle + is_handle
+  out_dim: 200          # (num_time_steps - 1) * Fo = 50 * 4 (3 position + 1 stress_vm)
+  global_dim: 3         # must match len(datapipe.global_features)

@@ -1,0 +1,12 @@
+# Local simulation data, training outputs and generated media
+data_full/
+archive_small_100/
+**/dataset_generation/dataset/
+**/dataset_generation/raw/*.tfrecord
+outputs_*/
+figures/
+ppt_assets/
+paper/
+*.pptx
+linkedin_post.txt
+* copy.ipynb

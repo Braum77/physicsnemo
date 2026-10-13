@@ -1,0 +1,8 @@
+pyvista>=0.43.0
+tabulate>=0.9.0
+tensorboard>=2.20.0
+torchinfo>=1.8
+tfrecord            # read the DeepMind tfrecords without TensorFlow
+torch_geometric     # MeshGraphNet graphs
+# torch_scatter: no wheel for PyTorch 2.14 + CUDA 13.0; install the local pure-PyTorch shim instead:
+#   pip install -e third_party/torch_scatter_shim

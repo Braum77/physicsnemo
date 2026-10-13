@@ -15,6 +15,7 @@
 # limitations under the License.
 
 import os
+import shutil
 import sys
 import logging
 import tempfile
@@ -438,7 +439,12 @@ def main(cfg: DictConfig):
     for run_path, run_name in zip(my_items, my_names):
         with tempfile.TemporaryDirectory(prefix="crash_inference_") as tmp:
             link_path = os.path.join(tmp, os.path.basename(run_path))
-            os.symlink(run_path, link_path)
+            try:
+                os.symlink(run_path, link_path)
+            except OSError:
+                # Windows requires admin/Developer Mode privileges for
+                # os.symlink(); fall back to a plain copy.
+                shutil.copy2(run_path, link_path)
             worker.run_on_single_run(tmp, run_name=run_name)
 
     if dist.rank == 0:
