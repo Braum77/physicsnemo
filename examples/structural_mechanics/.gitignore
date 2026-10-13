@@ -10,3 +10,5 @@ paper/
 *.pptx
 linkedin_post.txt
 * copy.ipynb
+**/dataset_generation/raw/*
+!**/dataset_generation/raw/meta.json
