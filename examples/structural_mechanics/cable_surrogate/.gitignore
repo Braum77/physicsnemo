@@ -1,0 +1,9 @@
+# Generated simulation outputs (regenerate with dataset_generation/)
+dataset/
+dataset_ood/
+pilot/
+verification/
+paraview/
+paraview_pilot/
+*.log
+__pycache__/
