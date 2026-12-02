@@ -1,6 +1,6 @@
 # Deforming Plate 代理模型（GeoTransolver vs. MeshGraphNet）
 
-DeepMind deforming_plate 資料集（COMSOL，剛性致動器推壓超彈性板，四面體網格），用跟 `bumper beam` 同一條 pipeline 訓練兩個 one-shot 代理模型並比較。
+DeepMind deforming_plate 資料集（COMSOL，剛性致動器推壓超彈性板，四面體網格），用跟 `bumper_beam` 同一條 pipeline 訓練兩個 one-shot 代理模型並比較。
 
 **從這裡開始**
 

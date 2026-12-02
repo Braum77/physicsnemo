@@ -70,8 +70,6 @@ def bars(ax, labels, series, fmt, ylabel):
 
 
 def main() -> None:
-    plt.rcParams.update({"font.family": ["Calibri", "DejaVu Sans"], "axes.edgecolor": GRID,
-                         "xtick.color": INK_2, "ytick.color": INK_2})
     models = [(t, n) for t, n in MODELS if os.path.exists(os.path.join(COMPARE_DIR, f"summary_{t}.json"))]
     test = {t: json.load(open(os.path.join(COMPARE_DIR, f"summary_{t}.json")))["splits"]["test"] for t, _ in models}
     labels = [n for _, n in models]
@@ -84,6 +82,9 @@ def main() -> None:
          [("all 50 frames", [test[t]["disp_r2"] for t, _ in models], ALL),
           ("final frame (t = 100 ms)", [test[t]["disp_r2_final"] for t, _ in models], FINAL)], "{:.3f}"),
     ]:
+        # Calibri for the bar charts only: it has no glyphs for the log-scale colorbar ticks (10^n) below
+        plt.rcParams.update({"font.family": ["Calibri", "DejaVu Sans"], "axes.edgecolor": GRID,
+                             "xtick.color": INK_2, "ytick.color": INK_2})
         fig, ax = plt.subplots(figsize=(8, 4.8), facecolor=SURFACE)
         ax.set_facecolor(SURFACE)
         bars(ax, labels, series, fmt, ylabel)
@@ -99,6 +100,8 @@ def main() -> None:
         print(f"Saved {out}")
 
     # final-frame scatter, one panel per model, shared axes
+    plt.rcdefaults()
+    matplotlib.use("Agg")
     data = {}
     for t, _ in models:
         d, runs = collect(COMPARE_DIR, os.path.join(COMPARE_DIR, f"predict_{t}"), "test", ["disp"], last_frame=True)

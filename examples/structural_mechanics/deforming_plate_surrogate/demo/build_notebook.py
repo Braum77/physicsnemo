@@ -431,22 +431,48 @@ for tag, run_dir in RUNS.items():
 ''')
 
 code(r'''
-ERR = ["disp_error_pct", "ux_error_pct", "uy_error_pct", "uz_error_pct", "stress_vm_error_pct"]
+ERR = ["disp_error_pct", "stress_vm_error_pct"]  # ux / uy / uz: see the note below the error-bar figures
 metrics = {tag: pd.read_csv(os.path.join(COMPARE_DIR, f"metrics_{tag}.csv")) for tag in RUNS}
 summary = pd.concat({NAMES[t]: m[m.run == "mean"].set_index("split")[ERR] for t, m in metrics.items()}, names=["model"])
 print("Average relative L2 error (%), plate nodes (rows with run = mean in metrics_<model>.csv):")
 display(summary.round(2))
 
+# 100 test runs: one bar per run is unreadable, so show the distribution (left) and the
+# run-by-run comparison (right). Log scales, because a few runs with a short actuator
+# stroke (small true displacement) have relative errors above 100 %.
 test_runs = split_runs["test"]
-fig, ax = plt.subplots(1, 2, figsize=(15, 3.8))
-x = np.arange(len(test_runs))
-for i, (tag, m) in enumerate(metrics.items()):
-    t = m.set_index("run").loc[test_runs]
-    for a, col in zip(ax, ["disp_error_pct", "stress_vm_error_pct"]):
-        a.bar(x + (i - 0.5) * 0.4, t[col], width=0.4, label=NAMES[tag])
-for a, t in zip(ax, ["displacement error (%)", "von Mises stress error (%)"]):
-    a.set_xticks(x); a.set_xticklabels(test_runs, rotation=60); a.set_title(f"test runs: {t}"); a.grid(axis="y", alpha=0.3); a.legend()
+per_run = {tag: m.set_index("run").loc[test_runs] for tag, m in metrics.items()}
+stroke = pd.Series({r: np.linalg.norm(list(gf[r].values())) for r in test_runs})
+fig, ax = plt.subplots(2, 2, figsize=(14, 8.5))
+for row, (col, label) in enumerate([("disp_error_pct", "displacement"), ("stress_vm_error_pct", "von Mises stress")]):
+    for tag, t in per_run.items():
+        v = np.sort(t[col].values)
+        ax[row, 0].plot(np.arange(1, len(v) + 1), v, "o-", ms=2.5, lw=1,
+                        label=f"{NAMES[tag]}: median {np.median(v):.1f} %, mean {v.mean():.1f} %")
+    ax[row, 0].set_yscale("log"); ax[row, 0].set_xlabel("test runs, sorted by error")
+    ax[row, 0].set_ylabel("relative L2 error (%)"); ax[row, 0].set_title(f"{label}: error distribution, {len(test_runs)} test runs")
+    ax[row, 0].grid(alpha=0.3, which="both"); ax[row, 0].legend(fontsize=8)
+
+    g, m = per_run["geotransolver"][col], per_run["mgn"][col]
+    sc = ax[row, 1].scatter(g, m, c=stroke[test_runs], cmap="viridis", s=18)
+    lo, hi = min(g.min(), m.min()) * 0.8, max(g.max(), m.max()) * 1.25
+    ax[row, 1].plot([lo, hi], [lo, hi], "k--", lw=1)
+    ax[row, 1].set_xscale("log"); ax[row, 1].set_yscale("log"); ax[row, 1].set_xlim(lo, hi); ax[row, 1].set_ylim(lo, hi)
+    worst = (g + m).idxmax()
+    ax[row, 1].annotate(f"{worst} (stroke {stroke[worst]:.1f} cm)", (g[worst], m[worst]), xytext=(-110, 0),
+                        textcoords="offset points", fontsize=8, arrowprops=dict(arrowstyle="-", lw=0.8))
+    ax[row, 1].set_xlabel("GeoTransolver error (%)"); ax[row, 1].set_ylabel("MeshGraphNet error (%)")
+    ax[row, 1].set_title(f"{label}, per test run: GeoTransolver better on {(g < m).sum()} / {len(g)} (above the line)")
+    ax[row, 1].grid(alpha=0.3, which="both")
+    fig.colorbar(sc, ax=ax[row, 1], label="actuator stroke (cm)")
 plt.tight_layout(); plt.show()
+
+print(f"correlation of stroke length and log(GeoTransolver disp error): "
+      f"{np.corrcoef(stroke[test_runs], np.log(per_run['geotransolver']['disp_error_pct']))[0, 1]:.2f}")
+''')
+
+md(r'''
+The left column shows how the 100 test errors of each model are distributed (sorted, log scale); the right column compares the two models run by run: every dot is one test run, and a dot above the dashed line means MeshGraphNet is worse on that run. The colour is the actuator stroke: the runs with the largest relative error tend to have a **short stroke**, so the true displacement is small and a few millimetres of error is a large percentage.
 ''')
 
 md(r'''
@@ -679,6 +705,12 @@ deforming_plate_surrogate/
 ├── experiments/                                  improvement experiments: plan, log, outputs; F1b = final model (Part 5)
 └── DEFORMING_PLATE_REPRODUCTION.md
 ```
+
+### The whole pipeline in one picture
+
+![Deforming plate pipeline: from DeepMind tfrecords to a one-shot surrogate](../figures/pipeline_overview.png)
+
+Read from top to bottom. Steps 1 to 7 on the left are the main chain, from the DeepMind tfrecords to the final GeoTransolver (F1b). The boxes on the right are the side branches: the per-run global features, the MeshGraphNet trained on the same data, the ground truth for ParaView, the first small run (`archive_small_100/`), and the larger MeshGraphNet (M1). Every box names its script, its output, and the section of this notebook. Everything runs in the Windows `.venv`; no WSL is needed because the data comes from COMSOL already. The figure is drawn by `figures/make_pipeline_diagram.py`.
 ''')
 
 nb = new_notebook(cells=cells)

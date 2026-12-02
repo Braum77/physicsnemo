@@ -1,6 +1,6 @@
 # Deforming Plate 代理模型：GeoTransolver vs. MeshGraphNet 重現指南
 
-本文件記錄如何用 DeepMind 的 **deforming_plate** 資料集（COMSOL 模擬：剛性致動器推壓超彈性板，四面體網格，每筆 400 個時間步），套用跟 `bumper beam` 範例**同一條 pipeline、同一套資料夾結構**，訓練兩個 one-shot 代理模型並比較：
+本文件記錄如何用 DeepMind 的 **deforming_plate** 資料集（COMSOL 模擬：剛性致動器推壓超彈性板，四面體網格，每筆 400 個時間步），套用跟 `bumper_beam` 範例**同一條 pipeline、同一套資料夾結構**，訓練兩個 one-shot 代理模型並比較：
 
 - **GeoTransolver**（`rollout.GeoTransolverOneShot`）：節點上的 attention + 一個共用、壓縮過的 context
 - **MeshGraphNet**（`rollout.MeshGraphNetOneShot`）：沿網格邊做 message passing

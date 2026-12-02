@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 SRC=/tmp/bumper_full_vtp
-DST="/mnt/c/code/2-cae/physicsnemo/examples/structural_mechanics/bumper beam/data_full/vtk"  # only the Curator VTPs; data_full/compare_vtu is kept
+DST="/mnt/c/code/2-cae/physicsnemo/examples/structural_mechanics/bumper_beam/data_full/vtk"  # only the Curator VTPs; data_full/compare_vtu is kept
 rm -rf "$DST"
 mkdir -p "$DST/train" "$DST/val" "$DST/test"
 

@@ -161,6 +161,7 @@ def make_group_gif(cases: pd.DataFrame, output_gif: str, frame_step: int = 2, fp
         plotter.camera.parallel_projection = True
         plotter.reset_camera(bounds=view_bounds)
         plotter.camera.zoom(zoom)
+        plotter.add_axes(line_width=4, viewport=(0, 0, 0.3, 0.35))  # x/y/z triad (impact along -x, beam along y)
         live.append((mesh, meshes, mags))
 
     plotter.open_gif(output_gif, fps=fps)

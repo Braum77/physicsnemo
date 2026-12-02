@@ -15,7 +15,7 @@
 # limitations under the License.
 
 # Bumper beam crash experiment, self-generated with OpenRadioss + PhysicsNeMo-Curator
-# (see examples/structural_mechanics/bumper beam/dataset_generation/).
+# (see examples/structural_mechanics/bumper_beam/dataset_generation/).
 # stress_vm / effective_plastic_strain are NOT extracted by the curator's
 # D3PlotSource (it drops these ANIM state variables during the anim->d3plot
 # conversion). They are instead read directly from the anim_to_vtk .vtk
