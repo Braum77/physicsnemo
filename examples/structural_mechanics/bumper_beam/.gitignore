@@ -1,0 +1,4 @@
+# Large / generated local artifacts
+vehicle_context/camry_vehicle.npz
+kit_inference/*.log
+lsdyna/lspost.msg

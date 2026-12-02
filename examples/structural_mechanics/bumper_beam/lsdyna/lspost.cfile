@@ -1,0 +1,166 @@
+$# LS-PrePost command file created by LS-PrePost(R) 2026 R1 (v4.13.5DP) - 06Feb2026 -64bit-Window
+$# Created on Oct-26-2026 (22:39:18)
+openc keyword "C:\code\2-cae\physicsnemo\examples\structural_mechanics\bumper_beam\lsdyna\Bumper_Beam_AP_meshed.k"
+loadstate 1;
+loadquat 0.000000 0.000000 0.000000 1.000000;
+loadgrot 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 ;
+loadeyepos 0.000000 0.000000 0.000000;
+loadupvect 0.000000 1.000000 0.000000;
+loadstate 1;
+loadquat 0.000000 0.000000 0.000000 1.000000;
+loadgrot 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 ;
+loadeyepos 0.000000 0.000000 0.000000;
+loadupvect 0.000000 1.000000 0.000000;
+genselect part add region in 0.420000 0.469364 0.430000 0.536416
+loadstate 1;
+loadquat 0.513918 -0.097378 -0.138879 0.840904;
+loadgrot 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 ;
+loadzoom 0.512000;
+loadpan 218.783592 -190.525408;
+loadeyepos 0.000000 0.000000 0.000000;
+loadupvect 0.000000 1.000000 0.000000;
+loadstate 1;
+loadquat 0.513918 -0.097378 -0.138879 0.840904;
+loadgrot 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 ;
+loadzoom 0.512000;
+loadpan 218.783592 -190.525408;
+loadeyepos 0.000000 0.000000 0.000000;
+loadupvect 0.000000 1.000000 0.000000;
+genselect part add region in 0.493077 0.504046 0.457692 0.536416
+center 65.507683 -457.250655 75.000000
+displayentity Load Body off all
+displayentity Load Body on 1
+back
+loadstate 1;
+loadquat 0.500000 0.500000 0.500000 0.500000;
+loadgrot 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 ;
+loadzoom 0.512000;
+loadpan 203.378924 -53.532086;
+loadeyepos 0.000000 0.000000 0.000000;
+loadupvect 0.000000 1.000000 0.000000;
+loadstate 1;
+loadquat 0.500000 0.500000 0.500000 0.500000;
+loadgrot 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 ;
+loadzoom 0.512000;
+loadpan 203.378924 -53.532086;
+loadeyepos 0.000000 0.000000 0.000000;
+loadupvect 0.000000 1.000000 0.000000;
+genselect part add region in 0.441538 0.306358 0.470000 0.286705
+loadstate 1;
+loadquat 0.555129 0.360292 0.431033 0.613378;
+loadgrot 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 ;
+loadzoom 0.512000;
+loadpan 278.400033 131.341360;
+loadeyepos 0.000000 0.000000 0.000000;
+loadupvect 0.000000 1.000000 0.000000;
+loadstate 1;
+loadquat 0.555129 0.360292 0.431033 0.613378;
+loadgrot 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 ;
+loadzoom 0.512000;
+loadpan 278.400033 131.341360;
+loadeyepos 0.000000 0.000000 0.000000;
+loadupvect 0.000000 1.000000 0.000000;
+genselect part add region in 0.522308 0.249711 0.600000 0.239306
+displayentity Initial Velocity on all
+displayentity Initial Velocity off all
+displayentity Initial Velocity on 1
+displayentity Load Body on all
+displayentity Load Body off all
+displayentity Load Body on 1
+displayentity Load Body on all
+displayentity Define Curve off all
+displayentity Define Curve on 1
+displayentity Section BCS off all
+displayentity Section BCS on 100
+loadstate 1;
+loadquat 0.458080 0.193018 0.376836 0.781602;
+loadgrot 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 ;
+loadzoom 0.512000;
+loadpan 396.290346 60.339240;
+loadeyepos 0.000000 0.000000 0.000000;
+loadupvect 0.000000 1.000000 0.000000;
+loadstate 1;
+loadquat 0.458080 0.193018 0.376836 0.781602;
+loadgrot 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 ;
+loadzoom 0.512000;
+loadpan 396.290346 60.339240;
+loadeyepos 0.000000 0.000000 0.000000;
+loadupvect 0.000000 1.000000 0.000000;
+genselect part add region in 0.544094 0.409249 0.547244 0.411561
+loadstate 1;
+loadquat 0.458080 0.193018 0.376836 0.781602;
+loadgrot 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 ;
+loadzoom 0.512000;
+loadpan 396.290346 60.339240;
+loadeyepos 0.000000 0.000000 0.000000;
+loadupvect 0.000000 1.000000 0.000000;
+loadstate 1;
+loadquat 0.458080 0.193018 0.376836 0.781602;
+loadgrot 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 ;
+loadzoom 0.512000;
+loadpan 396.290346 60.339240;
+loadeyepos 0.000000 0.000000 0.000000;
+loadupvect 0.000000 1.000000 0.000000;
+genselect part add region in 0.552756 0.441618 0.585827 0.391908
+genselect part add part 16/0 
+displayentity Contact General on all
+displayentity Contact General off all
+displayentity Contact General on 1
+displayentity Contact General off all
+displayentity Contact General on 2
+partdata readlist 4 
+clearid part
+partdata readlist 5 
+clearid part
+genselect clear
+genselect assembly add 1
+assembly hilight fem 1
+clearid part
+selectentity All
+displayentity Load Body on all
+displayentity Load Body off all
+displayentity Load Body on 1
+partdata readlist 10 
+clearid part
+partdata readlist 11 
+clearid part
+assembly off all  1
+assembly on all  1
+selectentity All
+displayentity Contact General on all
+home
+loadstate 1;
+loadquat 0.000000 0.000000 0.000000 1.000000;
+loadgrot 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 ;
+loadpan 46.516064 -583.776606;
+loadeyepos 0.000000 0.000000 0.000000;
+loadupvect 0.000000 1.000000 0.000000;
+loadstate 1;
+loadquat 0.000000 0.000000 0.000000 1.000000;
+loadgrot 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 0.000000 1.000000 ;
+loadpan 46.516064 -583.776606;
+loadeyepos 0.000000 0.000000 0.000000;
+loadupvect 0.000000 1.000000 0.000000;
+genselect part add region in 0.525984 0.492486 0.496063 0.616185
+back
+right
+back
+occview hide
+occview shadewithedge
+svplane enter
+svplane leave
+shrink
+mesh
+occview hide
+displayentity Initial Velocity off all
+displayentity Initial Velocity on 1
+displayentity Load Body off all
+displayentity Load Body on 1
+displayentity Rigidwall Rigidwall on all
+displayentity Contact General on all
+selectentity All
+blank all 19
+unblank all 19
+displayentity Define Curve on all
+displayentity Define Curve off all
+displayentity Define Curve on 1
